@@ -48,17 +48,39 @@ What the system *does* stays in OpenSpec's specs (`openspec/specs/`). Nothing is
 Once `v0.1.0` is released:
 
 1. Install [OpenSpec](https://github.com/Fission-AI/OpenSpec) and run `openspec init` in your repository.
+
+```bash
+# Chose the most appropriate command for your needs:
+openspec init
+openspec init --tools github-copilot
+openspec init --tools claude
+```
+
 2. Copy the schema into your repository and commit it:
 
+<!-- 
    ```bash
    mkdir -p openspec/schemas && curl -fsSL \
      https://github.com/conventionalcontext/conventionalcontext/archive/refs/tags/v0.1.0.tar.gz \
      | tar -xz --strip-components=3 -C openspec/schemas \
        conventionalcontext-0.1.0/openspec/schemas/conventional-context
    ```
+-->
+
+```bash
+mkdir -p openspec/schemas && curl -fsSL \
+  https://github.com/conventionalcontext/conventionalcontext/archive/refs/heads/feat/initial-version.tar.gz \
+  | tar -xz --strip-components=3 -C openspec/schemas \
+    conventionalcontext-feat-initial-version/openspec/schemas/conventional-context
+```
 
 3. Set `schema: conventional-context` in `openspec/config.yaml`.
-4. Ask your agent to start, for example `/openspec-propose inception`, and review `docs/context/` before anything is built.
+
+```bash
+sed -i '' 's/^schema: spec-driven$/schema: conventional-context/' openspec/config.yaml
+```
+
+4. Ask your agent to start, for example `/openspec-propose inception`, and review `docs/context/` before anything is built. On an existing codebase, the agent drafts from the code first.
 
 More on the website, [conventionalcontext.org](https://conventionalcontext.org).
 
