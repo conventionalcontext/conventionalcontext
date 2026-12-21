@@ -81,6 +81,14 @@ markdown_extensions:
       alternate_style: true
 
 nav:
-  - Quick Summary: index.md
-  - How it works: how-it-works.md
+  - Getting Started:
+      - Introduction: index.md
+      - Why Conventional Context: getting-started/2-why.md
+      - Set up: getting-started/3-set-up.md
+      - Add the schema: getting-started/4-add-the-schema.md
+      - Your first change: getting-started/5-first-change.md
+      - Every change after that: getting-started/6-every-change.md
+      - Protect main: getting-started/7-protect-main.md
+      - Next steps: getting-started/8-next-steps.md
+  - Reference: reference.md
   - Contribute: contribute.md

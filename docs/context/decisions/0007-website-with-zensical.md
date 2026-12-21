@@ -24,7 +24,7 @@ Should Conventional Context have a website, and if so, what should build and hos
 
 Chosen option: "Zensical on GitHub Pages", because it builds the site from Markdown, runs with `uv` only, is actively maintained, and costs nothing to host.
 
-* Pages: Quick Summary, How it works, Contribute.
+* Sections: Getting Started (a tutorial in eight short steps, each ending with a button to go on or to learn more), Reference, Contribute.
 * `.github/workflows/website.yml` builds it with `--strict` and deploys it on push to `main`.
 
 ### Consequences

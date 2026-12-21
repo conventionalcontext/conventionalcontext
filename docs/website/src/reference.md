@@ -1,10 +1,14 @@
 ---
-title: How it works
+title: Reference
 hide:
   - navigation
 ---
 
-# How it works
+# Reference
+
+How Conventional Context works, in detail. New to it? Start with [Getting Started](index.md).
+
+## The steps of a change
 
 Conventional Context is a *schema* for [OpenSpec](https://github.com/Fission-AI/OpenSpec): a set of steps an agent follows for every change. It is OpenSpec's standard set of steps with one more, **context**, added after the proposal:
 
@@ -77,3 +81,31 @@ Each decision is one file in `docs/context/decisions/`. When a decision changes,
 ## Publishing
 
 `docs/context/` is plain Markdown in `docs/`, so any documentation site or developer portal can show it. For Backstage, the repository has an [example](https://github.com/conventionalcontext/conventionalcontext/tree/main/examples/techdocs).
+
+## What is in docs/context/
+
+| File | What it tells you |
+|---|---|
+| `README.md` | What the project is, and where to find the rest |
+| `requirements.md` | Why the project exists, who it is for, and how well it must work |
+| `constraints.md` | The rules it must follow, and why |
+| `architecture.md` | How it is built |
+| `decisions/` | What was decided, and why |
+| `glossary.md` | What its words mean |
+| `roadmap.md` | Where it is heading |
+
+What the system *does* stays in OpenSpec's specs (`openspec/specs/`). Nothing is written twice.
+
+## FAQ
+
+??? question "Do agents read all of docs/context/?"
+    No. Studies found that giving agents general project overviews does not improve their work and adds cost ([Gloaguen et al., 2026](https://arxiv.org/abs/2602.11988)). So agents read only your rules and decisions, and only when they plan a change. The rest of `docs/context/` is written for people.
+
+??? question "Do I need OpenSpec?"
+    Yes. Conventional Context adds to OpenSpec rather than replacing it. Versions for other tools (Spec Kit, Kiro) are on the roadmap.
+
+??? question "Can I use it on an existing project?"
+    Yes. The agent drafts what the code shows (how it is built, the technology choices already made, the terms it uses) and marks each choice as *proposed*. You confirm or correct each one, and add what the code cannot show: who it is for, what is out of scope, and the rules it must follow. Agents only follow decisions you have confirmed.
+
+??? question "Does it guarantee that agents follow the rules?"
+    Not on its own. Agents are instructed to check the rules and ask you about conflicts. The guarantee comes from your GitOps workflow: agents work in pull requests, and a protected `main` branch merges nothing a person has not approved.

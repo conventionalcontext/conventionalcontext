@@ -128,3 +128,73 @@
 .md-typeset h2 { font-size: 1.78em; }
 .md-typeset h3 { font-size: 1.56em; }
 .md-typeset h4 { font-size: 1.33em; }
+
+/* ---------- Getting Started path ----------
+   Each step ends with two buttons: go on (solid blue) or learn more in a new
+   tab (white, blue outline, with an arrow). The README draws the same buttons
+   as images: docs/assets/buttons/. */
+.md-typeset .cc-step {
+  margin: 0 0 0.25rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-typeset .cc-next {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .cc-next p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.md-typeset a.cc-btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--cc-blue);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+
+.md-typeset a.cc-btn--go {
+  background: var(--cc-blue);
+  color: #fff;
+}
+
+.md-typeset a.cc-btn--go:hover,
+.md-typeset a.cc-btn--go:focus-visible {
+  border-color: var(--cc-deep);
+  background: var(--cc-deep);
+  color: #fff;
+}
+
+.md-typeset a.cc-btn--more {
+  background: #fff;
+  color: var(--cc-blue);
+}
+
+.md-typeset a.cc-btn--more::after {
+  content: " \2197"; /* north-east arrow: opens in a new tab */
+}
+
+.md-typeset a.cc-btn--more:hover,
+.md-typeset a.cc-btn--more:focus-visible {
+  background: #e6f2fb;
+  color: var(--cc-deep);
+}
+
+.md-typeset .cc-help {
+  margin-top: 0.9rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+}

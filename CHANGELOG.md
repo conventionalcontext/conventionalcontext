@@ -13,3 +13,7 @@ Notable changes to Conventional Context. The format follows [Keep a Changelog](h
 - This project's own `docs/context/` and OpenSpec setup, written with its own schema.
 - `CODEOWNERS`, assigning every file to the maintainers team.
 - MIT license.
+
+### Changed
+
+- The README and the website are now a Getting Started tutorial in eight steps. Each step ends with two buttons: go on to the next step, or open more detail in a new tab. The website's sections are Getting Started, Reference (was How it works), and Contribute.
